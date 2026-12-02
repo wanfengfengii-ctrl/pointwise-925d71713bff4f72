@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "kind": "web",
+  "setup": [
+    ["python3", "-B", "-m", "selection.http", "--db", "room.sqlite3", "seed"],
+    ["python3", "-B", "-m", "selection.http", "--db", "room.sqlite3", "seed", "--sample", "samples/half_turn.json"]
+  ],
+  "start": ["python3", "-B", "-m", "selection.http", "--db", "room.sqlite3", "serve", "--host", "${POINTWISE_HOST}", "--port", "${POINTWISE_PORT}"],
+  "readiness_path": "/",
+  "verify": ["python3", "-B", "check_project.py"],
+  "demo": ["python3", "-B", "-m", "samples.turn_preparation"]
+}

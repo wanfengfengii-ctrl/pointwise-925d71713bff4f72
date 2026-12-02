@@ -1,0 +1,49 @@
+{
+  "boards": [
+    {
+      "id": "bench", "min_x": 0, "max_x": 24,
+      "fragments": [
+        {
+          "id": "C", "front": "页脚残片，蓝墨细线", "back": "背面有浅色上浆痕",
+          "pose": {"x": 15, "y": 7, "angle": 0},
+          "marks": [
+            {"name": "old", "x": 0, "y": 0, "direction": "W"},
+            {"name": "spare", "x": 0, "y": 0, "direction": "W"},
+            {"name": "out", "x": 1, "y": 0, "direction": "E"}
+          ]
+        },
+        {
+          "id": "B", "front": "页心残片，两条纤维线", "back": "背面留有纸帘纹",
+          "pose": {"x": 10, "y": 5, "angle": 0},
+          "marks": [
+            {"name": "w", "x": 0, "y": 0, "direction": "W"},
+            {"name": "e", "x": 4, "y": 0, "direction": "E"},
+            {"name": "old", "x": 5, "y": 2, "direction": "E"},
+            {"name": "closed", "x": 5, "y": 2, "direction": "E"},
+            {"name": "off", "x": 6, "y": 2, "direction": "E"},
+            {"name": "parallel", "x": 5, "y": 2, "direction": "W"}
+          ]
+        },
+        {
+          "id": "A", "front": "页眉残片，铅笔基准线", "back": "背面无补纸",
+          "pose": {"x": 8, "y": 13, "angle": 0}, "fixed": true,
+          "marks": [
+            {"name": "s", "x": 4, "y": 0, "direction": "S"},
+            {"name": "straight", "x": 2, "y": -8, "direction": "E"},
+            {"name": "base", "x": 0, "y": 0, "direction": "E"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice", "min_x": 0, "max_x": 24,
+      "fragments": [
+        {
+          "id": "A", "front": "入册练习片", "back": "反面练习标签",
+          "pose": {"x": 1, "y": 1, "angle": 0},
+          "marks": [{"name": "edge", "x": 1, "y": 0, "direction": "E"}]
+        }
+      ]
+    }
+  ]
+}

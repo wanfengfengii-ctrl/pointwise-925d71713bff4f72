@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工作板 $board · $view</title>
+  <link rel="stylesheet" href="/board.css">
+</head>
+<body>
+<main>
+  <nav><a href="/">工作板目录</a></nav>
+  <header><h1>工作板 $board</h1><p>横向标尺 $scale</p></header>
+  <div class="work-area">
+    <section aria-labelledby="view-title">
+      <h2 id="view-title">标记位置</h2>
+      <nav aria-label="观察方向">
+        <a href="$root?view=front"$front_current>正视</a>
+        <a href="$root?view=mirror"$mirror_current>镜像</a>
+      </nav>
+      $plot
+      <p class="note">横轴向右，纵轴向上。同格标记可按片号与标记名区分。</p>
+    </section>
+    <section aria-labelledby="join-title">
+      <h2 id="join-title">确认接缝</h2>
+      <form id="join-form" action="$root/join" method="post">
+        $hold
+        $attach
+        <button$join_disabled>确认接缝</button>
+      </form>
+    </section>
+  </div>
+  <section>
+    <h2>正式摆位</h2>
+    $poses
+    <h2>正式接缝</h2>
+    $seams
+    <form id="proof-form" action="$root/proofs" method="post"><button>签发覆膜底稿</button></form>
+  </section>
+  <section><h2>原片目录</h2>$catalog</section>
+  <section>
+    <h2>登记与摆片</h2>
+    <div class="preparation">
+      <form action="$root/intake" method="post">
+        <h3>登记原片或补录标记</h3>
+        <label>原片号 <input name="fragment_id" required></label>
+        <label>正面资料 <input name="front"></label>
+        <label>反面资料 <input name="back"></label>
+        <p class="note">首次须填两面资料，补录保留原两面资料。E、N、W、S 分别表示东、北、西、南。</p>
+        <label>局部标记数组
+          <textarea name="marks" rows="4" required placeholder='[{"name":"边缘","x":0,"y":0,"direction":"E"}]'></textarea>
+        </label>
+        <button>登记</button>
+      </form>
+      <form action="$root/place" method="post">
+        <h3>摆位</h3>
+        <label>原片号 <input name="fragment_id" required></label>
+        <label>横坐标 <input type="number" name="x" step="1" required></label>
+        <label>纵坐标 <input type="number" name="y" step="1" required></label>
+        <label>逆时针角度
+          <select name="angle"><option>0</option><option>90</option><option>180</option><option>270</option></select>
+        </label>
+        <button>正式摆位</button>
+      </form>
+      <form action="$root/pin" method="post">
+        <h3>固定基准</h3>
+        <label>原片号 <input name="fragment_id" required></label>
+        <button>固定原片</button>
+      </form>
+    </div>
+  </section>
+  <section>
+    <h2>按号重领底稿</h2>
+    <p>用签发页上的「按号重领」链接打开原稿。也可访问 <code>/proofs/底稿号</code>。</p>
+  </section>
+</main>
+</body>
+</html>

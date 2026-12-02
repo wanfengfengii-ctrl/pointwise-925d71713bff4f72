@@ -1,0 +1,15 @@
+{
+  "boards": [{
+    "id": "turn-bench", "min_x": -10, "max_x": 10,
+    "fragments": [
+      {"id": "A", "front": "页眉轴位基准", "back": "基准夹背面", "pose": {"x": 0, "y": 0, "angle": 0}, "fixed": true,
+       "marks": [{"name": "pivot", "x": 0, "y": 0, "direction": "E"}]},
+      {"id": "B", "front": "页心左片", "back": "左片纤维纹", "pose": {"x": 0, "y": 0, "angle": 0},
+       "marks": [{"name": "pivot", "x": 0, "y": 0, "direction": "E"}, {"name": "edge", "x": 2, "y": 0, "direction": "E"}]},
+      {"id": "C", "front": "页心右片", "back": "右片背标", "pose": {"x": 2, "y": 0, "angle": 0},
+       "marks": [{"name": "edge", "x": 0, "y": 0, "direction": "W"}]},
+      {"id": "D", "front": "独立残片", "back": "散片背标", "pose": {"x": 6, "y": 0, "angle": 0},
+       "marks": [{"name": "edge", "x": 0, "y": 0, "direction": "E"}]}
+    ]
+  }]
+}
