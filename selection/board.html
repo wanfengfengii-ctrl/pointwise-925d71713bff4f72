@@ -34,7 +34,28 @@
     $poses
     <h2>正式接缝</h2>
     $seams
+    <h2>转位单</h2>
+    $turns
+    $proof_note
     <form id="proof-form" action="$root/proofs" method="post"><button>签发覆膜底稿</button></form>
+  </section>
+  <section aria-labelledby="turn-title">
+    <h2 id="turn-title">整组半转</h2>
+    <form id="turn-preview-form" action="$root/turns/preview" method="post">
+      $fixed_mark
+      $moving_mark
+      <p class="note">压框须为正式坐标中宽高为正的闭矩形，两枚对角可换序。</p>
+      <label>压框左 x <input type="number" name="frame_x1" step="1" required></label>
+      <label>压框下 y <input type="number" name="frame_y1" step="1" required></label>
+      <label>压框右 x <input type="number" name="frame_x2" step="1" required></label>
+      <label>压框上 y <input type="number" name="frame_y2" step="1" required></label>
+      <button>预览两向</button>
+    </form>
+    <form id="turn-lookup-form" action="$root/turns/lookup" method="get">
+      <label>转位单号 <input name="turn_id" required></label>
+      <button>按单查阅</button>
+    </form>
+    <p class="note">两枚轴标须已摆在同一正式格，朝向不影响同格资格。待转组由正式接缝连接；组内有固定片且需转动的方向不可开办。起止与贴边都算触框。领单只授权净空方向，实转须按许可办理。</p>
   </section>
   <section><h2>原片目录</h2>$catalog</section>
   <section>

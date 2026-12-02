@@ -34,8 +34,10 @@ python3 -B -m selection.http --db room.sqlite3 serve
 | 摆位 | `POST /boards/{board}/place` | `fragment_id`、整数 `x`、`y`、`angle`。JSON 返回正式板面。只允许登记在册、未固定且未接合的片。 |
 | 固定 | `POST /boards/{board}/pin` | `fragment_id`。JSON 返回该片姿态及固定标志，重复提交不改变姿态。 |
 | 确认 | `POST /boards/{board}/join` | 原页表单的 `hold` 和 `attach`，各为一个编码后的 `[片号, 标记名]` 字符串。成功为 200 HTML，显示确认端点、摆位和接缝。 |
-| 签发 | `POST /boards/{board}/proofs` | 无需正文。成功为 201 HTML，`Location` 指向本次底稿，内容在同一正式截面取得并保存。 |
+| 签发 | `POST /boards/{board}/proofs` | 无需正文。成功为 201 HTML，`Location` 指向本次底稿，内容在同一正式截面取得并保存。本板有待报转位单时返回 409。 |
 | 重领 | `GET /proofs/{proof_id}` | 返回该号初次签发的 HTML 正文。 |
+
+整组半转另有一组入口，从工作板网页或 JSON 办理；预览、领单、查单和报实转的细节见 `TURN.md`。预览为 `POST /boards/{board}/turns/preview`，领单为 `POST /boards/{board}/turns`，查单为 `GET /boards/{board}/turns/{turn_id}`，报实转为 `POST /boards/{board}/turns/{turn_id}/complete`。网页同时提供按单号查阅表单。
 
 `GET /boards/{board}/state` 返回 `board`、`fragments`、`poses` 和 `seams`，便于复核。未摆片保留在目录中，摆位和接缝可为空。浏览器提交入册、摆位、固定成功后以 303 返回工作板。未知板、未知底稿和未登记片的直接摆位返回 404。非法格式、非法视图和无效接缝端点返回 400。重名标记、固定或已接片的直接摆位、不相容的接缝及存储约束拒绝返回 409。业务拒绝保留原记录。JSON 错误含 `error`、`message`，HTML 错误页显示原因。
 

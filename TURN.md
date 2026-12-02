@@ -8,14 +8,16 @@
 
 | 办理 | 请求 | 内容与回读 |
 | --- | --- | --- |
-| 预览 | `POST /turns/preview` | 提交 `fixed_mark`、`moving_mark` 和 `frame`。`frame` 为 `[[x1,y1],[x2,y2]]`。成功返回 200，含可交回的 `basis` 字符串和 `directions`。`directions` 以 `clockwise` 和 `counterclockwise` 为键，每项给出布尔值 `available`，被挡时给出可读的 `reason`。两向均碰框时仍可看预览原因。 |
+| 预览 | `POST /turns/preview` | 提交 `fixed_mark`、`moving_mark` 和 `frame`。`frame` 为 `[[x1,y1],[x2,y2]]`，工作板取自路径。成功返回 200，含可交回的 `basis` 字符串和 `directions`。`directions` 以 `clockwise` 和 `counterclockwise` 为键，每项给出布尔值 `available`，被挡时给出可读的 `reason`。两向均碰框时仍可看预览原因。 |
 | 开办 | `POST /turns` | 交回预览所见的 `basis`，成功返回 201 和新单。 |
-| 查单 | `GET /turns/{turn_id}` | 按原号看在办或完工的原单，成功返回 200。 |
+| 查单 | `GET /turns/{turn_id}` | 按原号看在办或完工的原单，成功返回 200。网页也提供 `GET /turns/lookup?turn_id=…` 表单入口。 |
 | 报实转 | `POST /turns/{turn_id}/complete` | 提交 `direction`，值为 `clockwise` 或 `counterclockwise`。办成返回 200 和完工原单。 |
 
-JSON 单据含 `turn_id`、`status`、`fixed_mark`、`moving_mark`、`frame` 和 `allowed_directions`。`turn_id` 是可用于路径的字符串，`status` 为 `pending` 或 `completed`，`allowed_directions` 是本单已允的方向列表。完工单另给 `actual_direction` 和 `turned_poses`。`turned_poses` 列出此次转位落定的组员，使用原摆位回读中 `poses` 的条目格式。网页给出相同的办理信息，并说明何时定向。领单只授权净空方向，实转须按该单许可办理。格式错误及未知编号沿用原工作板的 400、404。业务冲突返回 409 并说明原因。
+JSON 单据含 `turn_id`、`status`、`fixed_mark`、`moving_mark`、`frame`、`allowed_directions` 和 `members`。`turn_id` 是可用于路径的字符串，`status` 为 `pending` 或 `completed`，`allowed_directions` 是本单已允的方向列表。完工单另给 `actual_direction` 和 `turned_poses`。`turned_poses` 列出此次转位落定的组员，使用原摆位回读中 `poses` 的条目格式。网页给出相同的办理信息，并说明何时定向。领单只授权净空方向，实转须按该单许可办理。格式错误及未知编号沿用原工作板的 400、404。业务冲突返回 409 并说明原因。
 
-领单看预览时所据的标记、成员、正式摆位和固定状态。无关散片的变更不影响领单。单据待报时，原入口仍能办理无关变更。补录待转组标记、改变组员、改变所据姿态或固定状态时，该次变更返回 409。待报时原覆膜入口返回 409，仍可重领已有覆膜稿。新稿列出签发截面与最近一笔已核实转的依据，后续原稿重领保留签发时的正文。
+压框核对按半圆轨迹判断：组内每枚登记标记以轴标为圆心、以其到轴标距离为半径，沿行进一侧扫过闭合半圆；轨迹的起止点、半圆两端的轴标线以及圆弧本身都算触框。组内有固定片时，两个方向都不可开办，预览给出原因。同板只留一笔待报转位单，已有待报单时再领单返回 409。
+
+领单看预览时所据的标记、成员、正式摆位和固定状态。无关散片的变更不影响领单。单据待报时，原入口仍能办理无关变更。补录待转组标记、改变组员、改变所据姿态或固定状态时，该次变更返回 409。待报时原覆膜入口返回 409，仍可重领已有覆膜稿。新稿列出签发截面与最近一笔已核实转的依据（轴标、压框、实际转向、转后落位），后续原稿重领保留签发时的正文。办成后组内只有姿态和位置改变，原有接缝保持不变，两枚轴标之间不会新增接缝。
 
 ## 准备样例板
 

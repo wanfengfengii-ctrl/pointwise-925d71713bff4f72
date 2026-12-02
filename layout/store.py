@@ -55,6 +55,25 @@ CREATE TABLE IF NOT EXISTS proofs (
     board_id TEXT NOT NULL REFERENCES boards(board_id),
     body BLOB NOT NULL
 );
+CREATE TABLE IF NOT EXISTS turns (
+    turn_id TEXT PRIMARY KEY NOT NULL,
+    board_id TEXT NOT NULL REFERENCES boards(board_id),
+    fixed_fragment TEXT NOT NULL,
+    fixed_mark TEXT NOT NULL,
+    moving_fragment TEXT NOT NULL,
+    moving_mark TEXT NOT NULL,
+    frame_x1 INTEGER NOT NULL,
+    frame_y1 INTEGER NOT NULL,
+    frame_x2 INTEGER NOT NULL,
+    frame_y2 INTEGER NOT NULL,
+    basis TEXT NOT NULL,
+    status TEXT NOT NULL CHECK (status IN ('pending', 'completed')),
+    allowed TEXT NOT NULL,
+    actual_direction TEXT,
+    turned_poses TEXT,
+    FOREIGN KEY (board_id, fixed_fragment, fixed_mark) REFERENCES marks(board_id, fragment_id, name),
+    FOREIGN KEY (board_id, moving_fragment, moving_mark) REFERENCES marks(board_id, fragment_id, name)
+);
 '''
 
 

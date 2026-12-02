@@ -61,6 +61,7 @@ def render_seam_list(seams: tuple[SeamRecord, ...]) -> str:
 def render_proof(proof_id: int, snapshot: ProofSnapshot) -> bytes:
     board = snapshot.board
     board_id = escape(board.board_id)
+    evidence = '' if snapshot.turn is None else render_turn_evidence(snapshot.turn)
     return (
         '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -70,7 +71,29 @@ def render_proof(proof_id: int, snapshot: ProofSnapshot) -> bytes:
         '<p>坐标以整数格计，横轴向右，纵轴向上。按下列逆时针角度复位。</p>'
         f'<h2>正式摆位</h2>{render_pose_table(snapshot.poses)}'
         f'<h2>正式接缝</h2>{render_seam_list(snapshot.seams)}'
+        f'{evidence}'
         f'<nav><a href="/proofs/{proof_id}">按号重领</a> '
         f'<a href="/boards/{quote(board.board_id, safe="")}">回工作板</a></nav>'
         '</main></body></html>\n'
     ).encode('utf-8')
+
+
+def render_turn_evidence(record) -> str:
+    from handoff.turns import format_turn_evidence
+
+    frame = record.frame
+    direction = {'clockwise': '顺时针', 'counterclockwise': '逆时针'}.get(record.actual_direction, '')
+    lines = format_turn_evidence(record).split('\n')
+    items = ''.join(f'<li>{escape(line)}</li>' for line in lines)
+    return (
+        f'<section id="turn-evidence" data-turn="{escape(record.turn_id)}" '
+        f'data-fixed-fragment="{escape(record.fixed_mark.fragment_id)}" '
+        f'data-fixed-mark="{escape(record.fixed_mark.name)}" '
+        f'data-moving-fragment="{escape(record.moving_mark.fragment_id)}" '
+        f'data-moving-mark="{escape(record.moving_mark.name)}" '
+        f'data-frame-x1="{frame.left}" data-frame-y1="{frame.bottom}" '
+        f'data-frame-x2="{frame.right}" data-frame-y2="{frame.top}" '
+        f'data-direction="{escape(record.actual_direction or "")}">'
+        f'<h2>最近一笔实转依据（第 {escape(record.turn_id)} 单，{direction}）</h2>'
+        f'<ul>{items}</ul></section>'
+    )
